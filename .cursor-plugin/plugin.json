@@ -1,7 +1,7 @@
 {
   "name": "wordpress-skills",
   "displayName": "Agent Skills for WordPress",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Expert WordPress development knowledge for AI coding assistants: Gutenberg blocks, block themes, patterns, plugin architecture, REST API, Interactivity API, Abilities API, WP-CLI, performance, PHPStan, Playground, Design System, Blueprints, and wp-env.",
   "author": {
     "name": "WordPress Contributors",
