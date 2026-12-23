@@ -11,7 +11,7 @@
       "name": "wordpress-skills",
       "source": "./",
       "description": "All WordPress agent skills in one plugin: Gutenberg blocks, block themes, patterns, plugin architecture, REST API, Interactivity API, Abilities API, WP-CLI, performance, PHPStan, Playground, Design System, Blueprints, and wp-env.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "GPL-2.0-or-later"
     }
   ]

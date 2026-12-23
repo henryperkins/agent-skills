@@ -1,7 +1,6 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wordpress-skills",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Expert WordPress development knowledge for AI coding assistants: Gutenberg blocks, block themes, patterns, plugin architecture, REST API, Interactivity API, Abilities API, WP-CLI, performance, PHPStan, Playground, Design System, Blueprints, and wp-env.",
   "author": {
     "name": "WordPress Contributors",
