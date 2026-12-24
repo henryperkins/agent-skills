@@ -1,6 +1,6 @@
 # WordPress skill set (v1)
 
-This repository ships 22 skills. The list below is the complete inventory of
+This repository ships 23 skills. The list below is the complete inventory of
 `skills/*` and is enforced against the filesystem by
 `assertRemediationRelease191()` in `eval/harness/release-conformance.mjs`, so it
 cannot drift from what is actually installed.
@@ -8,6 +8,7 @@ cannot drift from what is actually installed.
 - `blueprint`
 - `wordpress-router`
 - `wp-abilities-api`
+- `wp-ability-development`
 - `wp-abilities-audit`
 - `wp-abilities-verify`
 - `wp-ai-client`

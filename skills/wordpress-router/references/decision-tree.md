@@ -29,7 +29,9 @@ Route by intent even if repo kind is broad (like `wp-site`):
   - Route → `wp-ai-connectors`.
 - **AI plugin (canonical) / WordPress/ai / Abstract_Feature / Experiments framework / WPAI_* / `wpai_*` hooks / wp_supports_ai / Editorial Updates / Content Translation / Custom Abilities / core/read-content / core/content-query / dashboard AI widgets / Guidelines integration / ai-wp-admin**
   - Route → `wp-ai-plugin`.
-- **Abilities API / wp_register_ability / wp-abilities/v1 / @wordpress/abilities / @wordpress/core-abilities / executeAbility / core/abilities store**
+- **Design, implement, or review an ability’s schemas, CRUD behavior, or permissions**
+  - Route → `wp-ability-development`.
+- **Abilities API registration, exposure, or consumption / wp_register_ability / wp-abilities/v1 / @wordpress/abilities / @wordpress/core-abilities / executeAbility / core/abilities store**
   - Route → `wp-abilities-api`.
 - **MCP Adapter / mcp_adapter_init / mcp-adapter-default-server / expose abilities to Claude Desktop / Cursor / ChatGPT via MCP**
   - Route → `wp-abilities-api` (see `references/mcp-exposure.md`).

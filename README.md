@@ -29,6 +29,7 @@ Agent Skills solve this by giving AI assistants **expert-level WordPress knowled
 | **wp-rest-api** | REST API routes/endpoints, schema, auth, and response shaping |
 | **wp-interactivity-api** | Frontend interactivity with `data-wp-*` directives and stores |
 | **wp-abilities-api** | Register, discover, expose, and invoke WordPress abilities in PHP, JavaScript, REST, and MCP |
+| **wp-ability-development** | Design and review ability schemas, CRUD behavior, and permissions |
 | **wp-abilities-audit** | Audit a plugin's REST surface and propose Abilities API registrations |
 | **wp-abilities-verify** | Verify a plugin's Abilities API registrations against their declared annotations |
 | **wp-ai-client** | Build AI features on WP 7.0+ using `wp_ai_client_prompt()` and the in-core AI Client |

@@ -36,7 +36,7 @@ node shared/scripts/scaffold-skill.mjs <skill-name> "<description>"
 
 ### 3. Add Evaluation Scenarios
 
-Every skill needs test scenarios under `eval/scenarios/`. These are simple markdown files describing:
+Every skill needs test scenarios under `eval/scenarios/`. These are simple JSON files describing:
 - A realistic prompt/task
 - What the AI should do
 - How to verify it worked

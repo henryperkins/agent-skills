@@ -42,9 +42,10 @@ inline `verify-ignore` may suppress a syntactic false positive only after the
 reviewer proves that the flagged call does not modify the environment.
 
 These overlap but are not redundant: `readonly` is the strictest;
-`destructive: false` is weaker but still narrow (writes are OK only so
-long as they are *additive*); `idempotent` is orthogonal (a POST that
-writes the same row twice is both "writes" and "idempotent").
+`destructive: false` allows only additive writes (creating new records
+without overwriting or removing existing state);
+`idempotent` is orthogonal (a POST that writes the same row twice is
+both "writes" and "idempotent").
 
 The Abilities REST run controller operationalizes annotations into
 HTTP method routing (`readonly: true` → GET, `destructive && idempotent`
@@ -63,37 +64,19 @@ For each ability, locate the `execute_callback` body (see
 2. **Compare to the claim.** A `readonly: true` callback that writes
    anywhere — the database via `$wpdb`, options / post / user / term /
    comment writes, filesystem, cron schedules, or non-GET HTTP/REST
-   delegates — FAILs readonly. For `destructive: false`, hold the
-   callback to core's actual promise — "the ability performs only
-   additive updates" — rather than to a verb list:
-   - **FAIL** when the callback removes or reverses existing state:
-     deletes, trashes, refunds, voids, cancels; `$wpdb->delete`,
-     `wp_delete_post`, `wp_trash_post`, `delete_option`,
-     `delete_post_meta`.
-   - **WARN** when the callback overwrites existing state in place:
-     `update_option()` on a key that already holds a value,
-     `wp_update_post()` / `wp_update_user()` / `wp_update_term()`
-     against an existing row, `update_*_meta()` replacing a set value,
-     `$wpdb->update` / `$wpdb->replace`. Replacing a prior value the
-     caller can no longer recover is not an additive update. It is a
-     WARN rather than a FAIL because static reading usually can't tell
-     whether the target already had a value.
-   - **OK** for genuinely additive writes: creating a new row
-     (`wp_insert_post`, `$wpdb->insert`, `add_option` / `add_post_meta`
-     on an absent key), appending to a log, or populating a field that
-     had no prior value.
+   delegates — FAILs readonly. A `destructive: false` callback that
+   overwrites or removes existing state — including updates to existing
+   options, posts, or rows, as well as deletes, refunds, voids, cancels,
+   or trashes — FAILs destructive (`destructive: false` allows purely
+   additive writes only). An `idempotent: true` callback whose
+   environmental effect *accumulates* per call (counters, append-only
+   logs, per-call cron schedules) FAILs idempotent.
 
-   A FAIL here — or a WARN you resolve by confirming the write is
-   non-additive — means `exposure-checks.md` §3 never evaluated this
+   A FAIL here means `exposure-checks.md` §3 never evaluated this
    ability against its destructive + MCP-public gate, because the
    registration claimed `destructive: false`. Re-run that check against
    the corrected annotation before reporting the exposure section
-   clean. A WARN left unresolved stays a WARN: say so in the evidence
-   column rather than rewriting the annotation on its strength.
-
-   An `idempotent: true` callback whose environmental effect
-   *accumulates* per call (counters, append-only logs, per-call cron
-   schedules) FAILs idempotent.
+   clean.
 3. **Record evidence.** Cite file + line of the offending pattern so a
    reviewer can jump straight to it.
 
@@ -173,8 +156,8 @@ Each finding gets one row in the run's "Annotation correctness" table:
 |---|---|---|---|
 | myplugin/get-things | readonly=true | OK | callback reads only |
 | myplugin/get-things-with-counts | readonly=true | FAIL | `src/Abilities/Things.php:142`: `$wpdb->update( $table, ... )` |
-| myplugin/submit-thing | destructive=false | OK | `wp_insert_post()` only; additive |
-| myplugin/set-thing-status | destructive=false | WARN | `src/Abilities/Things.php:88`: `update_option()` overwrites an existing value in place |
+| myplugin/submit-thing | destructive=false | OK | additive insert only; no overwrites or deletions |
+| myplugin/set-thing-status | destructive=false | FAIL | `src/Abilities/Things.php:88`: `update_option()` overwrites an existing value in place |
 | myplugin/submit-thing | idempotent=false | OK | check only applies when idempotent=true; false annotation acknowledged |
 ```
 
