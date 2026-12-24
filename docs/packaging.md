@@ -2,27 +2,46 @@
 
 This repo is the **source of truth** under `skills/`.
 
-## Claude Code plugin marketplace
+## CLI harness plugin marketplaces
 
-This repo doubles as a [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugin-marketplaces): `.claude-plugin/marketplace.json` catalogs a single `wordpress-skills` plugin whose `source` is the repo root (`./`), and `.claude-plugin/plugin.json` is that plugin's manifest.
+This repo includes root-level marketplace and plugin manifests so CLI harnesses can add it directly by repository slug (`henryperkins/agent-skills` for this fork, or `WordPress/agent-skills` upstream) with no clone or build step:
 
-Because Claude Code's default plugin layout (`skills/<name>/SKILL.md`) already matches this repo's structure exactly, **no build step and no file duplication is required** — both manifests just point at the existing `skills/` directory. New skills scaffolded under `skills/` are picked up automatically; the manifests don't need to be updated when a skill is added, renamed, or removed.
+- `plugin.json` — Agent Plugins 1.0 manifest (`https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`)
+- `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json` — Claude Code (and Claude-compatible harnesses such as Grok Build, GitHub Copilot CLI, and Factory Droid)
+- `.agents/plugins/marketplace.json` and `.codex-plugin/plugin.json` — OpenAI Codex CLI
+- `.cursor-plugin/marketplace.json` and `.cursor-plugin/plugin.json` — Cursor
 
-Users install with:
+Because the standard plugin layout (`skills/<name>/SKILL.md`) matches this repository's structure directly, all wrappers point to the canonical root `skills/` directory without copying files. New skills added under `skills/` are discovered automatically.
 
-```
-/plugin marketplace add henryperkins/agent-skills
-/plugin install wordpress-skills@wordpress-skills
+Example marketplace commands (substitute `WordPress/agent-skills` when installing from upstream):
+
+```bash
+# Claude Code
+claude plugin marketplace add henryperkins/agent-skills
+claude plugin install wordpress-skills@wordpress-skills
+
+# Codex CLI
+codex plugin marketplace add henryperkins/agent-skills
+codex plugin add wordpress-skills@wordpress-skills
+
+# GitHub Copilot CLI
+copilot plugin marketplace add henryperkins/agent-skills
+copilot plugin install wordpress-skills@wordpress-skills
+
+# Grok Build CLI
+grok plugin marketplace add henryperkins/agent-skills
+grok plugin install wordpress-skills@wordpress-skills
 ```
 
 Validate the manifests after editing them:
 
 ```bash
+node shared/scripts/validate-skills.mjs
 claude plugin validate . --strict
 claude plugin validate .claude-plugin/plugin.json --strict
 ```
 
-To distribute skills to other repos/tools (without symlinks), use the skillpack scripts.
+To distribute skills to other repos/tools as plain files (without symlinks), use the skillpack scripts.
 
 ## Build dist
 
@@ -36,11 +55,10 @@ Outputs:
 - `dist/vscode/.github/skills/*` (VS Code / Copilot repo layout)
 - `dist/claude/.claude/skills/*` (Claude Code repo layout)
 - `dist/cursor/.cursor/skills/*` (Cursor repo layout)
-- `dist/antigravity/.agents/skills/*` (Google Antigravity repo layout; opt-in)
 
-Antigravity is not part of the default target set. Build it explicitly:
+Antigravity is opt-in. Add `--targets=codex,vscode,claude,cursor,antigravity` to also build:
 
-- `node shared/scripts/skillpack-build.mjs --clean --targets=antigravity`
+- `dist/antigravity/.agents/skills/*` (Antigravity repo layout)
 
 ## Install into another repo
 
@@ -49,10 +67,10 @@ Antigravity is not part of the default target set. Build it explicitly:
 
 - `node shared/scripts/skillpack-install.mjs --dest=../some-repo --targets=codex,vscode,claude,cursor`
 
-To include the opt-in Antigravity layout:
+To include Antigravity, build it first and include it in the install targets:
 
-- `node shared/scripts/skillpack-build.mjs --clean --targets=antigravity`
-- `node shared/scripts/skillpack-install.mjs --dest=../some-repo --targets=antigravity`
+- `node shared/scripts/skillpack-build.mjs --clean --targets=codex,vscode,claude,cursor,antigravity`
+- `node shared/scripts/skillpack-install.mjs --dest=../some-repo --targets=codex,vscode,claude,cursor,antigravity`
 
 For a user-level Antigravity installation, build its skillpack and use the global target:
 

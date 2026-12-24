@@ -78,24 +78,58 @@ You can use both at the same time. When a skill exists in both scopes, the proje
 
 ## Quick Start
 
-### Claude Code: just link the repo
+### Install via CLI harness marketplace controls
 
-Claude Code can add this whole repository as a **plugin marketplace** — no cloning, no build step:
+Most CLI harnesses can add this repository directly as a **plugin marketplace** - no cloning, no build step. For this fork, enter `henryperkins/agent-skills` (or `WordPress/agent-skills` for the upstream repository):
 
-```
+This fork ships 23 skills. Upstream currently omits this fork's three AI skills (`wp-ai-client`, `wp-ai-connectors`, `wp-ai-plugin`), so use `henryperkins/agent-skills` for the full set.
+
+#### Claude Code
+
+```bash
 /plugin marketplace add henryperkins/agent-skills
 /plugin install wordpress-skills@wordpress-skills
 ```
 
-That's it. All skills are installed and namespaced as `/wordpress-skills:<skill-name>` (e.g. `/wordpress-skills:wp-block-development`), and Claude automatically invokes them when relevant — same as any other skill. Keep them up to date with `/plugin marketplace update wordpress-skills`, or remove with `/plugin uninstall wordpress-skills@wordpress-skills`.
+Or from the shell:
 
-Prefer the repo's canonical location? Once merged upstream, the same commands work with `WordPress/agent-skills` instead.
+```bash
+claude plugin marketplace add henryperkins/agent-skills
+claude plugin install wordpress-skills@wordpress-skills
+```
 
-### Other tools (Codex, Copilot/VS Code, Cursor)
+All skills are installed and namespaced as `/wordpress-skills:<skill-name>` (e.g. `/wordpress-skills:wp-block-development`), and Claude automatically invokes them when relevant. Keep them up to date with `/plugin marketplace update wordpress-skills`, or remove with `/plugin uninstall wordpress-skills@wordpress-skills`.
 
-These commands install this fork's 22-skill collection. For the upstream collection, explicitly substitute `WordPress/agent-skills`; upstream currently omits this fork's three AI skills.
+#### Codex CLI
 
-The fastest way to install a skill is with a single command:
+```bash
+codex plugin marketplace add henryperkins/agent-skills
+codex plugin add wordpress-skills@wordpress-skills
+```
+
+#### GitHub Copilot CLI, Grok Build CLI, and Factory Droid
+
+```bash
+# GitHub Copilot CLI
+copilot plugin marketplace add henryperkins/agent-skills
+copilot plugin install wordpress-skills@wordpress-skills
+
+# Grok Build CLI
+grok plugin marketplace add henryperkins/agent-skills
+grok plugin install wordpress-skills@wordpress-skills
+
+# Factory Droid
+droid plugin marketplace add henryperkins/agent-skills
+droid plugin install wordpress-skills@wordpress-skills
+```
+
+#### Cursor
+
+Open **Customize → Plugins → From GitHub Repository** and enter `https://github.com/henryperkins/agent-skills` (or `https://github.com/WordPress/agent-skills`).
+
+### Install with the `skills` CLI
+
+The fastest way to install individual skills across harnesses is with `npx skills`:
 
 ```bash
 npx skills add henryperkins/agent-skills --skill wp-plugin-development
@@ -113,6 +147,8 @@ To install multiple skills at once:
 npx skills add henryperkins/agent-skills --skill wp-plugin-development wp-abilities-api wp-playground
 ```
 
+*(Using the upstream repository directly? Substitute `WordPress/agent-skills` for `henryperkins/agent-skills`.)*
+
 #### Choosing a scope
 
 `npx skills add` asks to choose the skill **project-scoped**, selecting the local scope on which the skills are installed in the local project; it can be stored at the repository (e.g. `.claude/skills/`, `.cursor/skills/`) — so the skills can be committed to version control and shared with your team.
@@ -125,7 +161,7 @@ npx skills add henryperkins/agent-skills --skill wp-plugin-development --global
 
 ### Install globally for Claude Code (manual, unnamespaced)
 
-Prefer the [plugin marketplace method](#claude-code-just-link-the-repo) above for a zero-clone install. If you'd rather vendor plain, unnamespaced skills (invoked as `/wp-block-development` instead of `/wordpress-skills:wp-block-development`), install them as files instead:
+Prefer the [marketplace method](#install-via-cli-harness-marketplace-controls) above for a zero-clone install. If you'd rather vendor plain, unnamespaced skills (invoked as `/wp-block-development` instead of `/wordpress-skills:wp-block-development`), install them as files instead:
 
 ```bash
 # Clone agent-skills
@@ -164,14 +200,12 @@ This copies skills into:
 - `.claude/skills/` for Claude Code (project-level)
 - `.cursor/skills/` for Cursor (project-level)
 
-Antigravity is opt-in when building skillpacks because it uses the shared `.agents/skills/` convention:
+Antigravity is opt-in for project-level installs. To also copy skills into `.agents/skills/`, include `antigravity` when building and installing:
 
 ```bash
-node shared/scripts/skillpack-build.mjs --clean --targets=antigravity
-node shared/scripts/skillpack-install.mjs --dest=../your-wp-project --targets=antigravity
+node shared/scripts/skillpack-build.mjs --clean --targets=codex,vscode,claude,cursor,antigravity
+node shared/scripts/skillpack-install.mjs --dest=../your-wp-project --targets=codex,vscode,claude,cursor,antigravity
 ```
-
-This copies skills into `.agents/skills/` for Google Antigravity.
 
 ### Install globally for Cursor
 
@@ -188,7 +222,7 @@ node shared/scripts/skillpack-build.mjs --clean --targets=antigravity
 node shared/scripts/skillpack-install.mjs --targets=antigravity-global
 ```
 
-This installs skills to `~/.gemini/antigravity/skills/`.
+This installs skills to `~/.gemini/antigravity/skills/` where Antigravity will discover them.
 
 ### Available options
 
@@ -210,7 +244,7 @@ Copy any skill folder from `skills/` into your project's instructions directory 
 ## Compatibility
 
 - **WordPress 6.9+** (PHP 7.2.24+) by default
-- **WordPress 7.0+** (PHP 7.4+) for skills covering 7.0-only features (AI Client, Connectors API, client-side Abilities API) — see `docs/compatibility-policy.md`
+- **WordPress 7.0+** (PHP 7.4+) for skills covering 7.0-only features (AI Client, Connectors API, client-side Abilities API) - see `docs/compatibility-policy.md`
 - Works with any AI assistant that supports project-level instructions
 
 ## Contributing

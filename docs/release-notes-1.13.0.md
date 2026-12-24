@@ -34,6 +34,10 @@ upstream additions alongside the fork's existing policies.
 ## Repository
 
 - Adds `SECURITY.md`.
+- Adds the CLI-harness plugin marketplace manifests (`plugin.json`,
+  `.codex-plugin/`, `.cursor-plugin/`, `.agents/plugins/marketplace.json`)
+  and aligns every manifest's version with `.claude-plugin/plugin.json`
+  at `1.13.0`; `shared/scripts/validate-skills.mjs` enforces the match.
 - Adds `shared/scripts/validate-skills.mjs` (upstream's lightweight
   metadata/triage validator), aligned with this fork's dual compatibility
   baseline and `Use when` description contract.
